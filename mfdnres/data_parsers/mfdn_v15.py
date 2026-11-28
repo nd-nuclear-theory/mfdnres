@@ -35,6 +35,7 @@
         - Parse spectroscopic amplitudes.
     04/10/26 (zz): Allow parsing occupation probabilities with multiple lines for each orbital.
     09/24/26 (mac): Handle mis-ordered TBO names from MFDn GPU variant output in parse_other_tbo().
+    11/27/26 (seb): Update parsing of TBO names to handle ASCII format.
 """
 
 from __future__ import annotations
@@ -234,7 +235,7 @@ def parse_params(self:MFDnResultsData, tokenized_lines):
         k_parameter_g = (1-key_value_dict["parity"])//2
 
     if ("TBMEfile" in key_value_dict):
-        key_value_dict["tbo_names"] = [filename.replace('.bin', '').replace('tbme-', '') for filename in key_value_dict["TBMEfile"]]
+        key_value_dict["tbo_names"] = [filename.replace('tbme-', '').replace('.bin', '').replace('.dat', '') for filename in key_value_dict["TBMEfile"]]
 
     if "names" in key_value_dict:
         key_value_dict["one_body_observable_names"] = key_value_dict["names"]
